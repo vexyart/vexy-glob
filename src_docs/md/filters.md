@@ -9,10 +9,10 @@ core, so rejected entries never reach Python.
 
 `file_type` keeps one kind of entry:
 
-| Value | Keeps |
-| --- | --- |
-| `"f"` | Regular files |
-| `"d"` | Directories |
+| Value | Keeps          |
+| ----- | -------------- |
+| `"f"` | Regular files  |
+| `"d"` | Directories    |
 | `"l"` | Symbolic links |
 
 ```python
@@ -71,14 +71,14 @@ them to bytes. The Python API takes integers only.
 
 Six parameters filter by timestamp:
 
-| Parameter | Timestamp used | Keeps entries |
-| --- | --- | --- |
-| `mtime_after` | last modification | modified at or after the value |
+| Parameter      | Timestamp used    | Keeps entries                   |
+| -------------- | ----------------- | ------------------------------- |
+| `mtime_after`  | last modification | modified at or after the value  |
 | `mtime_before` | last modification | modified at or before the value |
-| `atime_after` | last access | accessed at or after the value |
-| `atime_before` | last access | accessed at or before the value |
-| `ctime_after` | creation time | created at or after the value |
-| `ctime_before` | creation time | created at or before the value |
+| `atime_after`  | last access       | accessed at or after the value  |
+| `atime_before` | last access       | accessed at or before the value |
+| `ctime_after`  | creation time     | created at or after the value   |
+| `ctime_before` | creation time     | created at or before the value  |
 
 `ctime_*` uses the file's creation (birth) time as reported by Rust's
 `Metadata::created()`. If a timestamp cannot be read (some Linux file systems
@@ -88,13 +88,13 @@ file system (for example `noatime` or `relatime` on Linux).
 
 Each value can be:
 
-| Form | Example | Meaning |
-| --- | --- | --- |
-| `int` or `float` | `1735689600` | Unix timestamp in seconds |
-| `datetime` | `datetime(2025, 1, 1)` | Converted with `.timestamp()` |
-| ISO date | `"2025-01-01"` | Midnight at the start of that day, local time |
-| ISO date and time | `"2025-01-01T12:30:00"` | That moment; a trailing `Z` means UTC |
-| Relative | `"-30s"`, `"-15m"`, `"-2h"`, `"-7d"` | That long before now |
+| Form              | Example                              | Meaning                                       |
+| ----------------- | ------------------------------------ | --------------------------------------------- |
+| `int` or `float`  | `1735689600`                         | Unix timestamp in seconds                     |
+| `datetime`        | `datetime(2025, 1, 1)`               | Converted with `.timestamp()`                 |
+| ISO date          | `"2025-01-01"`                       | Midnight at the start of that day, local time |
+| ISO date and time | `"2025-01-01T12:30:00"`              | That moment; a trailing `Z` means UTC         |
+| Relative          | `"-30s"`, `"-15m"`, `"-2h"`, `"-7d"` | That long before now                          |
 
 Relative values start with `-` and end with `s`, `m`, `h` or `d`. A string
 that fits none of these forms raises `ValueError`.
@@ -168,12 +168,12 @@ vexy_glob.find("*", custom_ignore_files=[".myignore", "config/search.ignore"])
 
 `sort` collects all results and sorts them before returning a list:
 
-| Value | Order |
-| --- | --- |
-| `"name"` | File name only (the last path component) |
-| `"path"` | Full path string |
-| `"size"` | File size, smallest first |
-| `"mtime"` | Modification time, oldest first |
+| Value     | Order                                    |
+| --------- | ---------------------------------------- |
+| `"name"`  | File name only (the last path component) |
+| `"path"`  | Full path string                         |
+| `"size"`  | File size, smallest first                |
+| `"mtime"` | Modification time, oldest first          |
 
 Any other value raises `VexyGlobError`. `search()` ignores `sort`.
 

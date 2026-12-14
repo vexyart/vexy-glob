@@ -16,16 +16,16 @@ def get_git_version() -> str:
             ["git", "describe", "--tags", "--long", "--match", "v*"],
             capture_output=True,
             text=True,
-            check=True
+            check=True,
         )
         version_str = result.stdout.strip()
-        
+
         # Parse git describe output: v0.1.0-5-g1234567
         match = re.match(r"^v?(\d+\.\d+\.\d+)(?:-(\d+)-g([a-f0-9]+))?", version_str)
         if match:
             base_version = match.group(1)
             distance = match.group(2)
-            
+
             if distance and int(distance) > 0:
                 # Development version
                 parts = base_version.split(".")
@@ -36,7 +36,7 @@ def get_git_version() -> str:
                 return base_version
     except subprocess.CalledProcessError:
         pass
-    
+
     # Fallback to default version
     return "0.1.0"
 
@@ -47,21 +47,17 @@ def update_cargo_toml(version: str) -> None:
     if not cargo_path.exists():
         print("Error: Cargo.toml not found", file=sys.stderr)
         sys.exit(1)
-    
+
     content = cargo_path.read_text()
-    
+
     # Remove .dev suffix for Cargo (it doesn't support dev versions)
     cargo_version = re.sub(r"\.dev\d+$", "", version)
-    
+
     # Update version line
     new_content = re.sub(
-        r'^version = "[^"]*"',
-        f'version = "{cargo_version}"',
-        content,
-        count=1,
-        flags=re.MULTILINE
+        r'^version = "[^"]*"', f'version = "{cargo_version}"', content, count=1, flags=re.MULTILINE
     )
-    
+
     if new_content != content:
         cargo_path.write_text(new_content)
         print(f"Updated Cargo.toml version to {cargo_version}")

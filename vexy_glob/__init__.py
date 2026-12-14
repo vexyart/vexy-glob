@@ -137,10 +137,12 @@ def _parse_time_param(value: Union[float, int, str, datetime, None]) -> Optional
 
 import functools
 
+
 @functools.lru_cache(maxsize=128)
 def _has_uppercase(pattern: str) -> bool:
     """Check if a pattern contains any uppercase letters. Cached for performance."""
     return any(c.isupper() for c in pattern)
+
 
 # Cache for common pattern case sensitivity to avoid repeated computation
 _COMMON_PATTERN_CASE_CACHE = {
@@ -158,12 +160,13 @@ _COMMON_PATTERN_CASE_CACHE = {
     "README.md": False,
 }
 
+
 def _is_case_sensitive_pattern(pattern: str) -> bool:
     """Fast path for determining pattern case sensitivity."""
     # Check cache first for common patterns
     if pattern in _COMMON_PATTERN_CASE_CACHE:
         return _COMMON_PATTERN_CASE_CACHE[pattern]
-    
+
     # Fall back to cached function for other patterns
     return _has_uppercase(pattern)
 
@@ -250,14 +253,12 @@ def find(
         SearchError: If a non-recoverable I/O error occurs
     """
     if _vexy_glob is None:
-        raise ImportError(
-            "vexy_glob extension module not built. Run 'maturin develop' first."
-        )
+        raise ImportError("vexy_glob extension module not built. Run 'maturin develop' first.")
 
     # Convert root to string if Path
     if isinstance(root, Path):
         root = str(root)
-    
+
     # Implement smart-case matching with fast path optimization
     if case_sensitive is None:
         # Smart case: case-sensitive if pattern contains uppercase
@@ -451,5 +452,5 @@ def search(
         Iterator or list of SearchResult dictionaries
     """
     # Remove sort parameter as content search doesn't support sorting
-    kwargs.pop('sort', None)
+    kwargs.pop("sort", None)
     return find(pattern=pattern, root=root, content=content_regex, **kwargs)

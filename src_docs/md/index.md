@@ -62,15 +62,15 @@ src/sub/b.py:1:TODO x
 
 ## Where to go next
 
-| Page | What it covers |
-| --- | --- |
-| [Installation](installation.md) | Installing from PyPI and from source |
-| [Quickstart](quickstart.md) | A first session, step by step |
-| [Patterns and case](patterns.md) | How glob patterns are matched against paths |
-| [Filters](filters.md) | Type, extension, exclude, size, time, depth, ignore files |
-| [Content search](content-search.md) | Regex search inside files and the result format |
-| [Command line](cli.md) | The `vg find` and `vg search` commands |
-| [Python API](api.md) | Every function, parameter and exception |
-| [Architecture](architecture.md) | How the Rust core and the Python layer fit together |
-| [Troubleshooting](troubleshooting.md) | Empty results, errors and surprises |
-| [Contributing](contributing.md) | Building, testing and releasing |
+| Page                                  | What it covers                                            |
+| ------------------------------------- | --------------------------------------------------------- |
+| [Installation](installation.md)       | Installing from PyPI and from source                      |
+| [Quickstart](quickstart.md)           | A first session, step by step                             |
+| [Patterns and case](patterns.md)      | How glob patterns are matched against paths               |
+| [Filters](filters.md)                 | Type, extension, exclude, size, time, depth, ignore files |
+| [Content search](content-search.md)   | Regex search inside files and the result format           |
+| [Command line](cli.md)                | The `vg find` and `vg search` commands                    |
+| [Python API](api.md)                  | Every function, parameter and exception                   |
+| [Architecture](architecture.md)       | How the Rust core and the Python layer fit together       |
+| [Troubleshooting](troubleshooting.md) | Empty results, errors and surprises                       |
+| [Contributing](contributing.md)       | Building, testing and releasing                           |

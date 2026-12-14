@@ -14,12 +14,12 @@ Test Modules:
 Usage:
     # Run all platform tests
     python tests/platform_tests/run_platform_tests.py
-    
+
     # Run platform-specific tests only
     python tests/platform_tests/windows_ecosystem_test.py
     python tests/platform_tests/linux_distro_test.py
     python tests/platform_tests/macos_integration_test.py
-    
+
     # Run specific test categories
     python tests/platform_tests/run_platform_tests.py --basic-only
     python tests/platform_tests/run_platform_tests.py --platform-only
@@ -29,7 +29,7 @@ Usage:
 __version__ = "1.0.0"
 __all__ = [
     "run_platform_tests",
-    "windows_ecosystem_test", 
+    "windows_ecosystem_test",
     "linux_distro_test",
-    "macos_integration_test"
+    "macos_integration_test",
 ]

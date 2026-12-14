@@ -17,13 +17,13 @@ If the pattern contains neither `/` nor `\`, the tool puts `**/` in front of
 it. So `*.py` becomes `**/*.py`, which matches a `.py` file in any directory
 below the root.
 
-| Pattern you pass | Pattern that is matched | Matches `./src/sub/b.py`? |
-| --- | --- | --- |
-| `*.py` | `**/*.py` | yes |
-| `b.py` | literal file-name comparison | yes |
-| `src/*.py` | `src/*.py` | no |
-| `**/src/*.py` | `**/src/*.py` | yes |
-| `./src/*.py` | `./src/*.py` | yes |
+| Pattern you pass | Pattern that is matched      | Matches `./src/sub/b.py`? |
+| ---------------- | ---------------------------- | ------------------------- |
+| `*.py`           | `**/*.py`                    | yes                       |
+| `b.py`           | literal file-name comparison | yes                       |
+| `src/*.py`       | `src/*.py`                   | no                        |
+| `**/src/*.py`    | `**/src/*.py`                | yes                       |
+| `./src/*.py`     | `./src/*.py`                 | yes                       |
 
 This is the main difference from Python's `glob.glob()`, where `*.py` only
 looks in one directory. To limit the depth, use `max_depth` (see
@@ -56,14 +56,14 @@ at one level.
 
 ## Pattern syntax
 
-| Syntax | Meaning | Example |
-| --- | --- | --- |
-| `*` | Any run of characters, including `/` | `*.md` |
-| `?` | Any single character | `file?.txt` |
-| `**` | Any number of directories | `**/tests/*.py` |
-| `[abc]`, `[a-z]` | One character from a set or range | `img[0-9].png` |
-| `[!abc]` | One character not in the set | `[!_]*.py` |
-| `{a,b}` | Either alternative | `*.{py,pyi}` |
+| Syntax           | Meaning                              | Example         |
+| ---------------- | ------------------------------------ | --------------- |
+| `*`              | Any run of characters, including `/` | `*.md`          |
+| `?`              | Any single character                 | `file?.txt`     |
+| `**`             | Any number of directories            | `**/tests/*.py` |
+| `[abc]`, `[a-z]` | One character from a set or range    | `img[0-9].png`  |
+| `[!abc]`         | One character not in the set         | `[!_]*.py`      |
+| `{a,b}`          | Either alternative                   | `*.{py,pyi}`    |
 
 A pattern without any of `* ? [ ] { }` is a literal. Literals take a faster
 path:

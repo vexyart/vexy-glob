@@ -74,17 +74,17 @@ This means you get the speed and efficiency of Rust, with the convenience and ea
 
 ### Feature Comparison
 
-| Feature | `glob.glob()` | `pathlib` | `vexy_glob` |
-| --- | --- | --- | --- |
-| Pattern matching | ✅ Basic | ✅ Basic | ✅ Advanced |
-| Recursive search | ✅ Slow | ✅ Slow | ✅ Fast |
-| Streaming results | ❌ | ❌ | ✅ |
-| Content search | ❌ | ❌ | ✅ |
-| .gitignore respect | ❌ | ❌ | ✅ |
-| Parallel execution | ❌ | ❌ | ✅ |
-| Size filtering | ❌ | ❌ | ✅ |
-| Time filtering | ❌ | ❌ | ✅ |
-| Memory efficiency | ❌ | ❌ | ✅ |
+| Feature            | `glob.glob()` | `pathlib` | `vexy_glob` |
+| ------------------ | ------------- | --------- | ----------- |
+| Pattern matching   | ✅ Basic      | ✅ Basic  | ✅ Advanced |
+| Recursive search   | ✅ Slow       | ✅ Slow   | ✅ Fast     |
+| Streaming results  | ❌            | ❌        | ✅          |
+| Content search     | ❌            | ❌        | ✅          |
+| .gitignore respect | ❌            | ❌        | ✅          |
+| Parallel execution | ❌            | ❌        | ✅          |
+| Size filtering     | ❌            | ❌        | ✅          |
+| Time filtering     | ❌            | ❌        | ✅          |
+| Memory efficiency  | ❌            | ❌        | ✅          |
 
 ## How it Works
 
@@ -107,15 +107,15 @@ If you find yourself writing scripts that need to find files based on patterns, 
 
 ### When to Use vexy_glob vs Alternatives
 
-| Use Case | Best Tool | Why |
-| --- | --- | --- |
-| Simple pattern in small directory | `glob.glob()` | Built-in, no dependencies |
-| Large directory, need first result fast | `vexy_glob` | Streaming results |
-| Search file contents | `vexy_glob` | Integrated content search |
-| Complex filtering (size, time, etc.) | `vexy_glob` | Rich filtering API |
-| Cross-platform scripts | `vexy_glob` | Consistent behavior |
-| Git-aware file finding | `vexy_glob` | Respects .gitignore |
-| Memory-constrained environment | `vexy_glob` | Constant memory usage |
+| Use Case                                | Best Tool     | Why                       |
+| --------------------------------------- | ------------- | ------------------------- |
+| Simple pattern in small directory       | `glob.glob()` | Built-in, no dependencies |
+| Large directory, need first result fast | `vexy_glob`   | Streaming results         |
+| Search file contents                    | `vexy_glob`   | Integrated content search |
+| Complex filtering (size, time, etc.)    | `vexy_glob`   | Rich filtering API        |
+| Cross-platform scripts                  | `vexy_glob`   | Consistent behavior       |
+| Git-aware file finding                  | `vexy_glob`   | Respects .gitignore       |
+| Memory-constrained environment          | `vexy_glob`   | Constant memory usage     |
 
 ## Installation and Usage
 
@@ -199,33 +199,34 @@ vexy_glob search "src/**/*.{py,js}" "console\.log|print\(" \
 
 **Common options for both `find` and `search`:**
 
-| Option | Type | Description | Example |
-| --- | --- | --- | --- |
-| `--root` | PATH | Root directory to start search | `--root /home/user/projects` |
-| `--min-size` | SIZE | Minimum file size | `--min-size 10k` |
-| `--max-size` | SIZE | Maximum file size | `--max-size 5M` |
-| `--mtime-after` | TIME | Modified after this time | `--mtime-after -7d` |
-| `--mtime-before` | TIME | Modified before this time | `--mtime-before 2024-01-01` |
-| `--atime-after` | TIME | Accessed after this time | `--atime-after -1h` |
-| `--atime-before` | TIME | Accessed before this time | `--atime-before -30d` |
-| `--ctime-after` | TIME | Created after this time | `--ctime-after -1w` |
-| `--ctime-before` | TIME | Created before this time | `--ctime-before -1y` |
-| `--no-gitignore` | FLAG | Don't respect .gitignore | `--no-gitignore` |
-| `--hidden` | FLAG | Include hidden files | `--hidden` |
-| `--case-sensitive` | FLAG | Force case sensitivity | `--case-sensitive` |
-| `--type` | CHAR | File type (f/d/l) | `--type f` |
-| `--extension` | STR | File extension(s) | `--extension py` |
-| `--exclude` | PATTERN | Exclude patterns | `--exclude "*test*"` |
-| `--depth` | INT | Maximum directory depth | `--depth 3` |
-| `--follow-symlinks` | FLAG | Follow symbolic links | `--follow-symlinks` |
+| Option              | Type    | Description                    | Example                      |
+| ------------------- | ------- | ------------------------------ | ---------------------------- |
+| `--root`            | PATH    | Root directory to start search | `--root /home/user/projects` |
+| `--min-size`        | SIZE    | Minimum file size              | `--min-size 10k`             |
+| `--max-size`        | SIZE    | Maximum file size              | `--max-size 5M`              |
+| `--mtime-after`     | TIME    | Modified after this time       | `--mtime-after -7d`          |
+| `--mtime-before`    | TIME    | Modified before this time      | `--mtime-before 2024-01-01`  |
+| `--atime-after`     | TIME    | Accessed after this time       | `--atime-after -1h`          |
+| `--atime-before`    | TIME    | Accessed before this time      | `--atime-before -30d`        |
+| `--ctime-after`     | TIME    | Created after this time        | `--ctime-after -1w`          |
+| `--ctime-before`    | TIME    | Created before this time       | `--ctime-before -1y`         |
+| `--no-gitignore`    | FLAG    | Don't respect .gitignore       | `--no-gitignore`             |
+| `--hidden`          | FLAG    | Include hidden files           | `--hidden`                   |
+| `--case-sensitive`  | FLAG    | Force case sensitivity         | `--case-sensitive`           |
+| `--type`            | CHAR    | File type (f/d/l)              | `--type f`                   |
+| `--extension`       | STR     | File extension(s)              | `--extension py`             |
+| `--exclude`         | PATTERN | Exclude patterns               | `--exclude "*test*"`         |
+| `--depth`           | INT     | Maximum directory depth        | `--depth 3`                  |
+| `--follow-symlinks` | FLAG    | Follow symbolic links          | `--follow-symlinks`          |
 
 **Additional options for `search`:**
 
-| Option | Type | Description | Example |
-| --- | --- | --- | --- |
+| Option       | Type | Description            | Example      |
+| ------------ | ---- | ---------------------- | ------------ |
 | `--no-color` | FLAG | Disable colored output | `--no-color` |
 
 **Size format examples:**
+
 - Bytes: `1024` or `"1024"`
 - Kilobytes: `10k`, `10K`, `10kb`, `10KB`
 - Megabytes: `5m`, `5M`, `5mb`, `5MB`
@@ -233,6 +234,7 @@ vexy_glob search "src/**/*.{py,js}" "console\.log|print\(" \
 - With decimals: `1.5M`, `2.7G`, `0.5K`
 
 **Time format examples:**
+
 - Relative: `-30s`, `-5m`, `-2h`, `-7d`, `-2w`, `-1mo`, `-1y`
 - ISO date: `2024-01-01`, `2024-01-01T10:30:00`
 - Natural: `yesterday`, `today` (converted to ISO dates)
@@ -563,18 +565,19 @@ for path in vexy_glob.find(
 
 #### Glob Pattern Syntax
 
-| Pattern | Matches | Example |
-| --- | --- | --- |
-| `*` | Any characters (except `/`) | `*.py` matches `test.py` |
-| `**` | Any characters including `/` | `**/*.py` matches `src/lib/test.py` |
-| `?` | Single character | `test?.py` matches `test1.py` |
-| `[seq]` | Character in sequence | `test[123].py` matches `test2.py` |
-| `[!seq]` | Character not in sequence | `test[!0].py` matches `test1.py` |
-| `{a,b}` | Either pattern a or b | `*.{py,js}` matches `.py` and `.js` files |
+| Pattern  | Matches                      | Example                                   |
+| -------- | ---------------------------- | ----------------------------------------- |
+| `*`      | Any characters (except `/`)  | `*.py` matches `test.py`                  |
+| `**`     | Any characters including `/` | `**/*.py` matches `src/lib/test.py`       |
+| `?`      | Single character             | `test?.py` matches `test1.py`             |
+| `[seq]`  | Character in sequence        | `test[123].py` matches `test2.py`         |
+| `[!seq]` | Character not in sequence    | `test[!0].py` matches `test1.py`          |
+| `{a,b}`  | Either pattern a or b        | `*.{py,js}` matches `.py` and `.js` files |
 
 #### Smart Case Detection
 
 By default, `vexy_glob` uses smart case detection:
+
 - If pattern contains uppercase → case-sensitive
 - If pattern is all lowercase → case-insensitive
 
@@ -635,9 +638,9 @@ Benchmarks on a directory with 100,000 files:
 ### Performance Tips
 
 1. **Use specific patterns:** `src/**/*.py` is faster than `**/*.py`
-2. **Limit depth:** Use `max_depth` when you know the structure
-3. **Exclude early:** Use `exclude` patterns to skip large directories
-4. **Leverage .gitignore:** Default behavior skips ignored files
+1. **Limit depth:** Use `max_depth` when you know the structure
+1. **Exclude early:** Use `exclude` patterns to skip large directories
+1. **Leverage .gitignore:** Default behavior skips ignored files
 
 ## Cookbook - Real-World Examples
 
@@ -999,11 +1002,13 @@ python -m maturin sdist -o dist/
 ### Build System Details
 
 The project uses:
+
 - **maturin** as the build backend for creating Python wheels from Rust code
 - **setuptools-scm** for automatic versioning based on git tags
 - **sync_version.py** to synchronize versions between git tags and `Cargo.toml`
 
 Key files:
+
 - `pyproject.toml` - Python project configuration with maturin as build backend
 - `Cargo.toml` - Rust project configuration
 - `sync_version.py` - Version synchronization script
@@ -1051,6 +1056,7 @@ vexy-glob/
 ### CI/CD
 
 The project uses GitHub Actions for continuous integration:
+
 - Testing on Linux, macOS, and Windows
 - Python versions 3.8 through 3.12
 - Automatic wheel building for releases
@@ -1221,10 +1227,10 @@ for path in vexy_glob.find(
 If you encounter build issues:
 
 1. **Rust not found**: Install Rust from [rustup.rs](https://rustup.rs/)
-2. **maturin not found**: Run `pip install maturin`
-3. **Version mismatch**: Run `python sync_version.py` to sync versions
-4. **Import errors**: Ensure you've run `maturin develop` after changes
-5. **Build fails**: Check that you have the latest Rust stable toolchain
+1. **maturin not found**: Run `pip install maturin`
+1. **Version mismatch**: Run `python sync_version.py` to sync versions
+1. **Import errors**: Ensure you've run `maturin develop` after changes
+1. **Build fails**: Check that you have the latest Rust stable toolchain
 
 ### Debug Mode
 
@@ -1253,6 +1259,7 @@ A: By default, no. Use `follow_symlinks=True` to enable. Loop detection is built
 **Q: Can I use vexy_glob with async/await?**
 
 A: Yes! Use it with asyncio.to_thread():
+
 ```python
 import asyncio
 import vexy_glob
@@ -1266,6 +1273,7 @@ async def find_files():
 **Q: How do I search in multiple directories?**
 
 A: Call find() multiple times or use a common parent:
+
 ```python
 # Option 1: Multiple calls
 results = []
@@ -1325,14 +1333,15 @@ for path in vexy_glob.find("**/*", threads=cpu_count * 2):
 We welcome contributions! Here's how to get started:
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature-name`)
-3. Make your changes
-4. Run tests (`pytest tests/`)
-5. Format code (`cargo fmt` for Rust, `ruff format` for Python)
-6. Commit with descriptive messages
-7. Push and open a pull request
+1. Create a feature branch (`git checkout -b feature-name`)
+1. Make your changes
+1. Run tests (`pytest tests/`)
+1. Format code (`cargo fmt` for Rust, `ruff format` for Python)
+1. Commit with descriptive messages
+1. Push and open a pull request
 
 Before submitting:
+
 - Ensure all tests pass
 - Add tests for new functionality
 - Update documentation as needed
@@ -1461,7 +1470,7 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 - [`walkdir`](https://github.com/python/cpython/blob/main/Lib/os.py) - Python's built-in directory traversal
 - [`scandir`](https://github.com/benhoyt/scandir) - Better directory iteration for Python
 
----
+______________________________________________________________________
 
 **Happy fast file finding!** 🚀
 

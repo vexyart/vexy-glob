@@ -12,20 +12,22 @@ The platform testing framework validates `vexy_glob` functionality across differ
 
 - **`run_platform_tests.py`** - Master test coordinator and report generator
 - **`windows_ecosystem_test.py`** - Windows-specific ecosystem testing
-- **`linux_distro_test.py`** - Linux distribution matrix testing  
+- **`linux_distro_test.py`** - Linux distribution matrix testing
 - **`macos_integration_test.py`** - macOS platform integration testing
 
 ### Test Categories
 
 #### 1. Basic Functionality Tests (All Platforms)
+
 - ✅ File finding with glob patterns
 - ✅ Content search with regex patterns
 - ✅ Streaming iterator behavior
 - ✅ Error handling and edge cases
 
 #### 2. Windows Ecosystem Tests
+
 - 🪟 UNC paths (`\\server\share\folder`) with network drives
-- 🪟 Windows drive letters (C:\, D:\, mapped drives)
+- 🪟 Windows drive letters (C:, D:, mapped drives)
 - 🪟 Case-insensitive NTFS behavior
 - 🪟 Windows reserved filenames (CON, PRN, AUX, COM1-9, LPT1-9)
 - 🪟 NTFS junction points, hard links, symbolic links
@@ -35,6 +37,7 @@ The platform testing framework validates `vexy_glob` functionality across differ
 - 🪟 Windows Defender real-time scanning
 
 #### 3. Linux Distribution Tests
+
 - 🐧 Distribution matrix (Ubuntu, RHEL, Debian, Alpine, etc.)
 - 🐧 Filesystem compatibility (ext4, btrfs, xfs, zfs, tmpfs)
 - 🐧 Character encoding (UTF-8, ISO-8859-1, locale-specific)
@@ -44,9 +47,10 @@ The platform testing framework validates `vexy_glob` functionality across differ
 - 🐧 Package manager integration
 
 #### 4. macOS Integration Tests
+
 - 🍎 APFS filesystem features (case-sensitive/insensitive)
 - 🍎 macOS metadata (.DS_Store, .fseventsd, .Spotlight-V100)
-- 🍎 Extended attributes (xattr, com.apple.*)
+- 🍎 Extended attributes (xattr, com.apple.\*)
 - 🍎 Resource forks (legacy handling)
 - 🍎 Time Machine integration
 - 🍎 Spotlight indexing
@@ -54,6 +58,7 @@ The platform testing framework validates `vexy_glob` functionality across differ
 - 🍎 Xcode development environment
 
 #### 5. Performance Benchmarks (Cross-Platform)
+
 - ⚡ Small dataset performance (100 files)
 - ⚡ Medium dataset performance (1,000 files)
 - ⚡ Large dataset performance (5,000+ files)
@@ -192,8 +197,8 @@ Detailed results are saved to timestamped JSON files:
 ### Adding New Tests
 
 1. **Platform-Specific Tests**: Add to the appropriate platform test module
-2. **Cross-Platform Tests**: Add to the basic functionality tests in `run_platform_tests.py`
-3. **Performance Tests**: Extend the benchmark methods
+1. **Cross-Platform Tests**: Add to the basic functionality tests in `run_platform_tests.py`
+1. **Performance Tests**: Extend the benchmark methods
 
 ### Test Structure
 
@@ -217,6 +222,7 @@ class PlatformTest(unittest.TestCase):
 ### Environment Detection
 
 Tests automatically detect:
+
 - Operating system and version
 - Available filesystems
 - Security features
@@ -228,6 +234,7 @@ Tests automatically detect:
 ### Common Issues
 
 **Permission Errors**
+
 ```bash
 # Linux/macOS: Ensure test directories are writable  
 chmod -R 755 tests/platform_tests/
@@ -236,6 +243,7 @@ chmod -R 755 tests/platform_tests/
 ```
 
 **Module Import Errors**
+
 ```bash
 # Ensure vexy_glob is installed in development mode
 pip install -e .
@@ -245,6 +253,7 @@ export PYTHONPATH="${PYTHONPATH}:$(pwd)"
 ```
 
 **Platform Test Skips**
+
 ```
 # Tests automatically skip on wrong platforms
 # Windows tests only run on Windows
@@ -257,23 +266,26 @@ export PYTHONPATH="${PYTHONPATH}:$(pwd)"
 If performance tests fail:
 
 1. **Check system load**: Close other applications
-2. **Verify disk speed**: Tests assume reasonable I/O performance
-3. **Review memory**: Large datasets require sufficient RAM
-4. **Network filesystems**: May have different performance characteristics
+1. **Verify disk speed**: Tests assume reasonable I/O performance
+1. **Review memory**: Large datasets require sufficient RAM
+1. **Network filesystems**: May have different performance characteristics
 
 ### Environment-Specific Issues
 
 **Windows**
+
 - UNC path tests require network shares
 - Some tests require Administrator privileges
 - Windows Defender may impact performance
 
 **Linux**
+
 - Container tests require Docker/Podman installation
 - SELinux/AppArmor tests need security modules enabled
 - Distribution detection requires `/etc/os-release`
 
-**macOS**  
+**macOS**
+
 - Extended attribute tests use `xattr` command
 - Time Machine tests require system integration
 - Some tests require Xcode Command Line Tools
@@ -282,11 +294,11 @@ If performance tests fail:
 
 ### Baseline Performance Targets
 
-| Dataset Size | Expected Throughput | Acceptable Range |
-|--------------|-------------------|------------------|
-| Small (100 files) | 2,000+ files/s | 1,000-5,000 files/s |
-| Medium (1K files) | 3,000+ files/s | 1,500-6,000 files/s |
-| Large (5K files) | 2,500+ files/s | 1,000-5,000 files/s |
+| Dataset Size      | Expected Throughput | Acceptable Range    |
+| ----------------- | ------------------- | ------------------- |
+| Small (100 files) | 2,000+ files/s      | 1,000-5,000 files/s |
+| Medium (1K files) | 3,000+ files/s      | 1,500-6,000 files/s |
+| Large (5K files)  | 2,500+ files/s      | 1,000-5,000 files/s |
 
 ### Platform-Specific Considerations
 
@@ -301,9 +313,9 @@ If performance tests fail:
 To add support for a new platform:
 
 1. Create `{platform}_test.py` module
-2. Implement platform-specific test class
-3. Add platform detection to `run_platform_tests.py`
-4. Update documentation
+1. Implement platform-specific test class
+1. Add platform detection to `run_platform_tests.py`
+1. Update documentation
 
 ### Test Quality Guidelines
 
@@ -319,7 +331,7 @@ To add support for a new platform:
 - [Linux Filesystem Hierarchy Standard](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html)
 - [macOS File System Programming Guide](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/)
 
----
+______________________________________________________________________
 
 **Ready to test?** Start with the master coordinator:
 

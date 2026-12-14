@@ -56,42 +56,42 @@ Walks `root`, applies the filters and returns the matching paths. With
 
 Everything after `root` is keyword-only.
 
-| Parameter | Default | Meaning |
-| --- | --- | --- |
-| `pattern` | `"*"` | Glob pattern. Without `/` it matches at any depth. See [Patterns and case](patterns.md). |
-| `root` | `"."` | Directory to walk. Returned paths start with it. |
-| `content` | `None` | Regex to search for inside matching files. |
-| `file_type` | `None` | `"f"`, `"d"` or `"l"`. |
-| `extension` | `None` | Extension or list of extensions, without the dot. |
-| `exclude` | `None` | Glob pattern or list of patterns to drop. |
-| `max_depth` | `None` | Deepest level to visit; the root is level 0. |
-| `min_depth` | `0` | Accepted but not applied in the current release. |
-| `min_size`, `max_size` | `None` | Inclusive size limits in bytes, applied to regular files. |
-| `mtime_after`, `mtime_before` | `None` | Modification-time limits. |
-| `atime_after`, `atime_before` | `None` | Access-time limits. |
-| `ctime_after`, `ctime_before` | `None` | Creation-time limits. |
-| `hidden` | `False` | Include entries whose name starts with a dot. |
-| `ignore_git` | `False` | Stop honouring `.gitignore`, `.ignore`, `.git/info/exclude` and `.fdignore`. |
-| `custom_ignore_files` | `None` | Extra ignore files in gitignore syntax. |
-| `case_sensitive` | `None` | `None` is smart case; `True` or `False` forces a mode for glob and regex. |
-| `follow_symlinks` | `False` | Descend into linked directories. |
-| `same_file_system` | `False` | Do not cross mount points. |
-| `sort` | `None` | Sort key; forces a list result. Ignored when `content` is set. |
-| `threads` | `None` | Walker threads; `None` or `0` means one per logical CPU. |
-| `as_path` | `False` | Return `pathlib.Path` objects instead of strings. |
-| `as_list` | `False` | Return a list instead of an iterator. |
+| Parameter                     | Default | Meaning                                                                                  |
+| ----------------------------- | ------- | ---------------------------------------------------------------------------------------- |
+| `pattern`                     | `"*"`   | Glob pattern. Without `/` it matches at any depth. See [Patterns and case](patterns.md). |
+| `root`                        | `"."`   | Directory to walk. Returned paths start with it.                                         |
+| `content`                     | `None`  | Regex to search for inside matching files.                                               |
+| `file_type`                   | `None`  | `"f"`, `"d"` or `"l"`.                                                                   |
+| `extension`                   | `None`  | Extension or list of extensions, without the dot.                                        |
+| `exclude`                     | `None`  | Glob pattern or list of patterns to drop.                                                |
+| `max_depth`                   | `None`  | Deepest level to visit; the root is level 0.                                             |
+| `min_depth`                   | `0`     | Accepted but not applied in the current release.                                         |
+| `min_size`, `max_size`        | `None`  | Inclusive size limits in bytes, applied to regular files.                                |
+| `mtime_after`, `mtime_before` | `None`  | Modification-time limits.                                                                |
+| `atime_after`, `atime_before` | `None`  | Access-time limits.                                                                      |
+| `ctime_after`, `ctime_before` | `None`  | Creation-time limits.                                                                    |
+| `hidden`                      | `False` | Include entries whose name starts with a dot.                                            |
+| `ignore_git`                  | `False` | Stop honouring `.gitignore`, `.ignore`, `.git/info/exclude` and `.fdignore`.             |
+| `custom_ignore_files`         | `None`  | Extra ignore files in gitignore syntax.                                                  |
+| `case_sensitive`              | `None`  | `None` is smart case; `True` or `False` forces a mode for glob and regex.                |
+| `follow_symlinks`             | `False` | Descend into linked directories.                                                         |
+| `same_file_system`            | `False` | Do not cross mount points.                                                               |
+| `sort`                        | `None`  | Sort key; forces a list result. Ignored when `content` is set.                           |
+| `threads`                     | `None`  | Walker threads; `None` or `0` means one per logical CPU.                                 |
+| `as_path`                     | `False` | Return `pathlib.Path` objects instead of strings.                                        |
+| `as_list`                     | `False` | Return a list instead of an iterator.                                                    |
 
 Time values accept Unix timestamps, `datetime` objects, ISO date strings and
 relative strings such as `"-2h"`. See [Filters](filters.md#time).
 
 **Returns**
 
-| Call | Return value |
-| --- | --- |
-| no `content`, no `sort`, `as_list=False` | Iterator of `str` (or `Path`) |
-| no `content`, `as_list=True` or `sort` set | `list` of `str` (or `Path`) |
-| `content` set, `as_list=False` | Iterator of result dictionaries |
-| `content` set, `as_list=True` | `list` of result dictionaries |
+| Call                                       | Return value                    |
+| ------------------------------------------ | ------------------------------- |
+| no `content`, no `sort`, `as_list=False`   | Iterator of `str` (or `Path`)   |
+| no `content`, `as_list=True` or `sort` set | `list` of `str` (or `Path`)     |
+| `content` set, `as_list=False`             | Iterator of result dictionaries |
+| `content` set, `as_list=True`              | `list` of result dictionaries   |
 
 **Raises**
 
@@ -120,8 +120,7 @@ glob(
 ```
 
 Accepts the common keyword arguments of `glob.glob()` and returns a list of
-strings. It calls `find(pattern, root=root_dir or ".", hidden=include_hidden,
-as_list=True)`.
+strings. It calls `find(pattern, root=root_dir or ".", hidden=include_hidden, as_list=True)`.
 
 - `recursive=True` puts `**/` in front of the pattern if it contains no `**`.
 - `root_dir` sets the directory to search. Returned paths start with it.
@@ -174,12 +173,12 @@ Exception
     └── TraversalNotSupportedError  (also a NotImplementedError)
 ```
 
-| Exception | When |
-| --- | --- |
-| `VexyGlobError` | Base class. Also raised for Rust-side errors that fit no subclass. |
-| `PatternError` | A glob or exclude pattern is invalid. The `pattern` attribute holds the main `pattern` argument, even when the bad pattern was in `exclude`; the message names the bad one. |
-| `SearchError` | An error message from the Rust core mentions permissions or I/O. |
-| `TraversalNotSupportedError` | Defined for API compatibility; the current code does not raise it. |
+| Exception                    | When                                                                                                                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VexyGlobError`              | Base class. Also raised for Rust-side errors that fit no subclass.                                                                                                          |
+| `PatternError`               | A glob or exclude pattern is invalid. The `pattern` attribute holds the main `pattern` argument, even when the bad pattern was in `exclude`; the message names the bad one. |
+| `SearchError`                | An error message from the Rust core mentions permissions or I/O.                                                                                                            |
+| `TraversalNotSupportedError` | Defined for API compatibility; the current code does not raise it.                                                                                                          |
 
 Catch `VexyGlobError` to handle all of them in one place:
 

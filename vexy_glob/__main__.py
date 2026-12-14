@@ -20,7 +20,7 @@ import vexy_glob
 
 class Cli:
     """vexy_glob - Path Accelerated Finding in Rust
-    
+
     A high-performance file finding and content searching tool built with Rust.
     """
 
@@ -42,7 +42,7 @@ class Cli:
             )
 
         number = float(match.group(1))
-        unit = match.group(2).upper() if match.group(2) else ''
+        unit = match.group(2).upper() if match.group(2) else ""
 
         multipliers = {
             "": 1,
@@ -202,29 +202,29 @@ class Cli:
                         line_number = result.line_number
                         line_text = result.line_text.rstrip()
                         matches = getattr(result, "matches", [])
-                    
+
                     if no_color:
                         # Plain output
                         print(f"{path}:{line_number}:{line_text}")
                     else:
                         # Colored output with highlighted matches
                         text = Text()
-                        
+
                         # Add path in magenta
                         text.append(str(path), style="magenta")
                         text.append(":")
-                        
+
                         # Add line number in green
                         text.append(str(line_number), style="green")
                         text.append(":")
-                        
+
                         # Add line text - matches field contains matched strings, not positions
                         # For now, just show the line without highlighting specific matches
                         # TODO: Implement proper match highlighting using regex to find positions
                         text.append(line_text)
-                        
+
                         self.console.print(text)
-                        
+
             except BrokenPipeError:
                 # Handle broken pipe gracefully for Unix pipelines
                 sys.stderr.close()

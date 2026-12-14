@@ -19,15 +19,15 @@ src/simd_string.rs         String helpers prepared for later use (not called yet
 `vexy_glob.find()` does no file-system work itself. It:
 
 1. Converts a `Path` root to `str`.
-2. Works out the case mode. With `case_sensitive=None`, the glob is
+1. Works out the case mode. With `case_sensitive=None`, the glob is
    case-sensitive if it contains an uppercase letter, and the content regex is
    checked the same way on its own.
-3. Turns single strings for `extension`, `exclude` and `custom_ignore_files`
+1. Turns single strings for `extension`, `exclude` and `custom_ignore_files`
    into one-element lists.
-4. Converts every time argument to a Unix timestamp (`float`). Relative values
+1. Converts every time argument to a Unix timestamp (`float`). Relative values
    such as `"-2h"` are resolved against `time.time()` at this point.
-5. Calls `_vexy_glob.find()` or, when `content` is set, `_vexy_glob.search()`.
-6. Maps errors from the Rust side to `PatternError`, `SearchError` or
+1. Calls `_vexy_glob.find()` or, when `content` is set, `_vexy_glob.search()`.
+1. Maps errors from the Rust side to `PatternError`, `SearchError` or
    `VexyGlobError` by looking at the error message.
 
 `glob()`, `iglob()` and `search()` are small wrappers around `find()`.
@@ -39,16 +39,16 @@ src/simd_string.rs         String helpers prepared for later use (not called yet
 The core builds an `ignore::WalkBuilder` for the root and configures it from
 the arguments:
 
-| Builder setting | Set from |
-| --- | --- |
-| `hidden(!hidden)` | `hidden` |
-| `ignore`, `git_ignore`, `git_exclude` | `not ignore_git` |
-| `git_global(true)` | always on |
-| `follow_links` | `follow_symlinks` |
-| `same_file_system` | `same_file_system` |
-| `max_depth` | `max_depth` |
-| `threads` | `threads`, or the CPU count when 0 |
-| `add_ignore(path)` | each existing file in `custom_ignore_files`, and `<root>/.fdignore` unless `ignore_git` |
+| Builder setting                       | Set from                                                                                |
+| ------------------------------------- | --------------------------------------------------------------------------------------- |
+| `hidden(!hidden)`                     | `hidden`                                                                                |
+| `ignore`, `git_ignore`, `git_exclude` | `not ignore_git`                                                                        |
+| `git_global(true)`                    | always on                                                                               |
+| `follow_links`                        | `follow_symlinks`                                                                       |
+| `same_file_system`                    | `same_file_system`                                                                      |
+| `max_depth`                           | `max_depth`                                                                             |
+| `threads`                             | `threads`, or the CPU count when 0                                                      |
+| `add_ignore(path)`                    | each existing file in `custom_ignore_files`, and `<root>/.fdignore` unless `ignore_git` |
 
 It then starts the parallel walker (`build_parallel()`) on a separate thread
 and returns to Python.
@@ -70,12 +70,12 @@ and is compared as a plain string.
 Accepted paths go into a bounded `crossbeam-channel` channel. Its capacity
 depends on the job:
 
-| Job | Channel capacity |
-| --- | --- |
-| Content search | 500 |
-| Path search with `sort` | 10,000 |
-| Path search, `threads` not set | 1,000 |
-| Path search, `threads=n` | 1,000 × n, at most 8,000 |
+| Job                            | Channel capacity         |
+| ------------------------------ | ------------------------ |
+| Content search                 | 500                      |
+| Path search with `sort`        | 10,000                   |
+| Path search, `threads` not set | 1,000                    |
+| Path search, `threads=n`       | 1,000 × n, at most 8,000 |
 
 When Python asks for an iterator, the core wraps the receiving end of the
 channel in a `VexyGlobIterator` object. Each `next()` call takes one result

@@ -7,8 +7,8 @@ Thank you for your interest in contributing to vexy_glob! This document provides
 ### Prerequisites
 
 1. **Python 3.8+**: Install via your package manager or from python.org
-2. **Rust**: Install from https://rustup.rs/
-3. **uv**: Install with `curl -LsSf https://astral.sh/uv/install.sh | sh`
+1. **Rust**: Install from https://rustup.rs/
+1. **uv**: Install with `curl -LsSf https://astral.sh/uv/install.sh | sh`
 
 ### Setting Up the Development Environment
 
@@ -87,6 +87,7 @@ maturin build --release --universal2
 ### Commit Messages
 
 Follow conventional commit format:
+
 - `feat:` New features
 - `fix:` Bug fixes
 - `docs:` Documentation changes
@@ -99,11 +100,11 @@ Example: `feat: add content search functionality with regex support`
 ### Pull Request Process
 
 1. Fork the repository and create a feature branch
-2. Make your changes following the guidelines above
-3. Add tests for new functionality
-4. Update documentation as needed
-5. Ensure all tests pass locally
-6. Submit a PR with a clear description
+1. Make your changes following the guidelines above
+1. Add tests for new functionality
+1. Update documentation as needed
+1. Ensure all tests pass locally
+1. Submit a PR with a clear description
 
 ### Testing Guidelines
 
@@ -116,12 +117,14 @@ Example: `feat: add content search functionality with regex support`
 ## Architecture Overview
 
 ### Rust Side (`src/`)
+
 - `lib.rs`: Main PyO3 module and Python bindings
 - Core functionality using `ignore` and `globset` crates
 - Content search using `grep-searcher` and `grep-regex`
 - Producer-consumer pattern with crossbeam channels
 
 ### Python Side (`vexy_glob/`)
+
 - `__init__.py`: Public API and convenience functions
 - Exception hierarchy for error handling
 - Type hints and comprehensive docstrings
@@ -129,10 +132,11 @@ Example: `feat: add content search functionality with regex support`
 ## Performance Considerations
 
 When contributing performance improvements:
+
 1. Always benchmark before and after changes
-2. Use the existing benchmark suite as a baseline
-3. Consider memory usage, not just speed
-4. Document performance characteristics
+1. Use the existing benchmark suite as a baseline
+1. Consider memory usage, not just speed
+1. Document performance characteristics
 
 ## Getting Help
 

@@ -143,9 +143,7 @@ class TestVexyGlobCLIFindCommand:
         assert "test.py" in output
         # Directories should not be listed when filtering by file type
         lines = [line for line in output.strip().split("\n") if line]
-        directory_lines = [
-            line for line in lines if "/subdir" in line and not line.endswith(".py")
-        ]
+        directory_lines = [line for line in lines if "/subdir" in line and not line.endswith(".py")]
         assert len(directory_lines) == 0  # No standalone directory entries
 
     def test_find_error_handling(self):
@@ -168,11 +166,7 @@ class TestVexyGlobCLIFindCommand:
 
         # Should handle the error gracefully and print error message
         error_text = (result.stderr + result.stdout).lower()
-        assert (
-            "error" in error_text
-            or "no such file" in error_text
-            or "traversal" in error_text
-        )
+        assert "error" in error_text or "no such file" in error_text or "traversal" in error_text
 
 
 class TestVexyGlobCLISearchCommand:
@@ -190,9 +184,7 @@ class TestVexyGlobCLISearchCommand:
         (self.tmpdir_path / "test.txt").write_text(
             "some text\nwith multiple lines\nand more content"
         )
-        (self.tmpdir_path / "config.ini").write_text(
-            "[section]\nkey=value\nother=setting"
-        )
+        (self.tmpdir_path / "config.ini").write_text("[section]\nkey=value\nother=setting")
 
     def test_search_basic_pattern(self):
         """Test basic content search."""
@@ -200,9 +192,7 @@ class TestVexyGlobCLISearchCommand:
 
         with patch("sys.stdout", new_callable=StringIO) as mock_stdout:
             try:
-                cli.search(
-                    pattern="*.py", content_pattern="import", root=str(self.tmpdir)
-                )
+                cli.search(pattern="*.py", content_pattern="import", root=str(self.tmpdir))
             except SystemExit:
                 pass
 
@@ -216,9 +206,7 @@ class TestVexyGlobCLISearchCommand:
 
         with patch("sys.stdout", new_callable=StringIO) as mock_stdout:
             try:
-                cli.search(
-                    pattern="*.py", content_pattern="def\\s+\\w+", root=str(self.tmpdir)
-                )
+                cli.search(pattern="*.py", content_pattern="def\\s+\\w+", root=str(self.tmpdir))
             except SystemExit:
                 pass
 
@@ -255,9 +243,7 @@ class TestVexyGlobCLISearchCommand:
 
         with patch("sys.stderr", new_callable=StringIO) as mock_stderr:
             with pytest.raises(SystemExit):
-                cli.search(
-                    pattern="*", content_pattern="[invalid", root=str(self.tmpdir)
-                )
+                cli.search(pattern="*", content_pattern="[invalid", root=str(self.tmpdir))
 
         # Should print error message for invalid regex
         error_output = mock_stderr.getvalue()
@@ -365,11 +351,7 @@ class TestVexyGlobCLIIntegration:
         # CLI currently returns 0 even for invalid paths (library design)
         # But should still print an error message
         error_text = (result.stderr + result.stdout).lower()
-        assert (
-            "error" in error_text
-            or "no such file" in error_text
-            or "traversal" in error_text
-        )
+        assert "error" in error_text or "no such file" in error_text or "traversal" in error_text
 
     def test_cli_help_output(self):
         """Test CLI help output."""
@@ -407,12 +389,8 @@ class TestVexyGlobCLIPipelineCompatibility:
 
     def test_pipeline_with_head(self):
         """Test CLI output piped to head command."""
-        cmd = (
-            f"{sys.executable} -m vexy_glob find '*.py' --root {self.tmpdir} | head -3"
-        )
-        result = subprocess.run(
-            cmd, shell=True, capture_output=True, text=True, timeout=10
-        )
+        cmd = f"{sys.executable} -m vexy_glob find '*.py' --root {self.tmpdir} | head -3"
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=10)
 
         assert result.returncode == 0
         lines = result.stdout.strip().split("\n")
@@ -422,9 +400,7 @@ class TestVexyGlobCLIPipelineCompatibility:
     def test_pipeline_with_grep(self):
         """Test CLI output piped to grep command."""
         cmd = f"{sys.executable} -m vexy_glob find '*' --root {self.tmpdir} | grep '\\.py$'"
-        result = subprocess.run(
-            cmd, shell=True, capture_output=True, text=True, timeout=10
-        )
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=10)
 
         assert result.returncode == 0
         lines = result.stdout.strip().split("\n")
@@ -434,9 +410,7 @@ class TestVexyGlobCLIPipelineCompatibility:
     def test_pipeline_with_wc(self):
         """Test CLI output piped to wc command."""
         cmd = f"{sys.executable} -m vexy_glob find '*.py' --root {self.tmpdir} | wc -l"
-        result = subprocess.run(
-            cmd, shell=True, capture_output=True, text=True, timeout=10
-        )
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=10)
 
         assert result.returncode == 0
         count = int(result.stdout.strip())
@@ -445,9 +419,7 @@ class TestVexyGlobCLIPipelineCompatibility:
     def test_search_pipeline_with_cut(self):
         """Test search output piped to cut command."""
         cmd = f"{sys.executable} -m vexy_glob search '*.py' 'print' --root {self.tmpdir} --no-color | cut -d: -f1 | sort | uniq"
-        result = subprocess.run(
-            cmd, shell=True, capture_output=True, text=True, timeout=10
-        )
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=10)
 
         assert result.returncode == 0
         lines = result.stdout.strip().split("\n")
@@ -491,9 +463,7 @@ class TestVexyGlobCLIErrorHandling:
         error_output = mock_stderr.getvalue()
         assert "Error:" in error_output
         # Error message should mention size format issue
-        assert (
-            "size format" in error_output.lower() or "invalid" in error_output.lower()
-        )
+        assert "size format" in error_output.lower() or "invalid" in error_output.lower()
 
 
 class TestVexyGlobCLIFireIntegration:

@@ -5,9 +5,7 @@ description = "Vexy Glob fast file finding"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-authors = [
-  { name = "Adam Twardoch", email = "adam+github@twardoch.com" },
-]
+authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
 keywords = ["filesystem", "find", "glob", "parallel", "rust", "search"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -24,10 +22,7 @@ classifiers = [
   "Topic :: Software Development :: Libraries",
   "Topic :: System :: Filesystems",
 ]
-dependencies = [
-  "fire>=0.7.0",
-  "rich>=14.1.0",
-]
+dependencies = ["fire>=0.7.0", "rich>=14.1.0"]
 
 [project.urls]
 "Documentation" = "https://vexy.dev/vexy-glob/"
@@ -132,5 +127,4 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
-ignore = ["E501"]  # Line too long (handled by formatter)
-
+ignore = ["E501"]             # Line too long (handled by formatter)

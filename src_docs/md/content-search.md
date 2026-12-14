@@ -28,12 +28,12 @@ Take `src/sub/b.py` containing the single line `TODO x`, and the call
 `search("TODO", "*.py", root="src")`:
 
 1. The walker reaches `src/sub/b.py`.
-2. The path filters run: `*.py` matches, there are no other filters.
-3. The entry is a regular file, so the searcher opens it. (Directories and
+1. The path filters run: `*.py` matches, there are no other filters.
+1. The entry is a regular file, so the searcher opens it. (Directories and
    links never reach the searcher.)
-4. The searcher runs the regex over the file line by line and records one
+1. The searcher runs the regex over the file line by line and records one
    result for each matching line.
-5. When the file is done, its results are sent to Python in order.
+1. When the file is done, its results are sent to Python in order.
 
 The result is:
 
@@ -46,12 +46,12 @@ interleave, because files are searched on several threads.
 
 ## The result dictionary
 
-| Key | Type | Content |
-| --- | --- | --- |
-| `path` | `str`, or `pathlib.Path` with `as_path=True` | Path of the file, starting with `root` |
-| `line_number` | `int` | 1-based line number |
-| `line_text` | `str` | The whole line, including its line ending |
-| `matches` | `list[str]` | In the current release, one item: the line with surrounding whitespace removed |
+| Key           | Type                                         | Content                                                                        |
+| ------------- | -------------------------------------------- | ------------------------------------------------------------------------------ |
+| `path`        | `str`, or `pathlib.Path` with `as_path=True` | Path of the file, starting with `root`                                         |
+| `line_number` | `int`                                        | 1-based line number                                                            |
+| `line_text`   | `str`                                        | The whole line, including its line ending                                      |
+| `matches`     | `list[str]`                                  | In the current release, one item: the line with surrounding whitespace removed |
 
 `matches` does not yet contain the individual regex matches. To find the
 matched substrings, run Python's `re` on `line_text`:

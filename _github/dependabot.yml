@@ -8,7 +8,6 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "ci"
-    
   # Rust dependencies
   - package-ecosystem: "cargo"
     directory: "/"

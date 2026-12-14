@@ -8,16 +8,13 @@
 # 4. github-release: create the GitHub release from the CHANGELOG section.
 # Wheel jobs follow the template from `maturin generate-ci github`.
 name: Release
-
 on:
   push:
     tags:
       - 'v*'
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   check-version:
     runs-on: ubuntu-latest
@@ -33,7 +30,6 @@ jobs:
             echo "::error::Cargo.toml version ${cargo_version} does not match tag ${GITHUB_REF_NAME}. Release with ./publish.sh, which bumps Cargo.toml before tagging."
             exit 1
           fi
-
   linux:
     needs: check-version
     runs-on: ${{ matrix.platform.runner }}
@@ -60,7 +56,6 @@ jobs:
         with:
           name: wheels-linux-${{ matrix.platform.target }}
           path: dist
-
   windows:
     needs: check-version
     runs-on: windows-latest
@@ -80,7 +75,6 @@ jobs:
         with:
           name: wheels-windows-x64
           path: dist
-
   macos:
     needs: check-version
     runs-on: ${{ matrix.platform.runner }}
@@ -106,7 +100,6 @@ jobs:
         with:
           name: wheels-macos-${{ matrix.platform.target }}
           path: dist
-
   sdist:
     needs: check-version
     runs-on: ubuntu-latest
@@ -122,7 +115,6 @@ jobs:
         with:
           name: wheels-sdist
           path: dist
-
   publish:
     name: Publish to PyPI
     runs-on: ubuntu-latest
@@ -143,7 +135,6 @@ jobs:
       - name: Publish to PyPI
         # PyPI trusted publishing; --check-url skips files already on PyPI.
         run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/*
-
   github-release:
     name: Create GitHub Release
     runs-on: ubuntu-latest
@@ -153,11 +144,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-
       - name: Extract version from tag
         id: version
         run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> "$GITHUB_OUTPUT"
-
       - name: Extract changelog for version
         id: changelog
         run: |
@@ -165,7 +154,6 @@ jobs:
           awk '/^## \['${{ steps.version.outputs.VERSION }}'\]/{flag=1; next} /^## \[/{flag=0} flag' CHANGELOG.md > release_notes.md || echo "No changelog found for version ${{ steps.version.outputs.VERSION }}" > release_notes.md
           echo "Release notes:"
           cat release_notes.md
-
       - name: Create Release
         uses: actions/create-release@v1
         env:

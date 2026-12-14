@@ -13,40 +13,40 @@ pull requests go to the GitHub issue tracker and pull request queue.
 
 1. Clone the repository and enter it:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-glob.git
-    cd vexy-glob
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-glob.git
+   cd vexy-glob
+   ```
 
-2. Create and activate a virtual environment:
+1. Create and activate a virtual environment:
 
-    ```bash
-    uv venv --python 3.12
-    source .venv/bin/activate
-    ```
+   ```bash
+   uv venv --python 3.12
+   source .venv/bin/activate
+   ```
 
-3. Install the build and test tools:
+1. Install the build and test tools:
 
-    ```bash
-    uv pip install maturin pytest pytest-benchmark fire rich
-    ```
+   ```bash
+   uv pip install maturin pytest pytest-benchmark fire rich
+   ```
 
-4. Compile the extension into the environment:
+1. Compile the extension into the environment:
 
-    ```bash
-    maturin develop
-    ```
+   ```bash
+   maturin develop
+   ```
 
-    Repeat this step after every change to a `.rs` file. Python-only changes in
-    `vexy_glob/` take effect without rebuilding.
+   Repeat this step after every change to a `.rs` file. Python-only changes in
+   `vexy_glob/` take effect without rebuilding.
 
 ## Run the tests
 
-| Command | What it runs |
-| --- | --- |
+| Command                      | What it runs                          |
+| ---------------------------- | ------------------------------------- |
 | `python -m pytest tests/ -v` | Python test suite (`tests/test_*.py`) |
-| `cargo test` | Rust unit tests in `src/` |
-| `cargo bench` | Criterion benchmarks in `benches/` |
+| `cargo test`                 | Rust unit tests in `src/`             |
+| `cargo bench`                | Criterion benchmarks in `benches/`    |
 
 The `tests/platform_tests/` directory holds platform-specific checks with
 their own runner, `tests/platform_tests/run_platform_tests.py`.
@@ -81,19 +81,19 @@ the fly-january 0.4.0 or later (remote theme assets) theme (`chrome: none`) into
 
 1. Preview with live reload:
 
-    ```bash
-    src_docs/build.sh serve
-    ```
+   ```bash
+   src_docs/build.sh serve
+   ```
 
-    Open <http://127.0.0.1:8000>.
+   Open <http://127.0.0.1:8000>.
 
-2. Build the site in strict mode:
+1. Build the site in strict mode:
 
-    ```bash
-    src_docs/build.sh
-    ```
+   ```bash
+   src_docs/build.sh
+   ```
 
-    Any warning, such as a broken link between pages, stops the build.
+   Any warning, such as a broken link between pages, stops the build.
 
 You do not need to commit `docs/` by hand. The `Docs` workflow
 (`.github/workflows/docs.yml`) rebuilds it on every push to `main` that
@@ -129,39 +129,39 @@ script commits all of them.
 1. Add a section for the new version to `CHANGELOG.md`, headed
    `## [X.Y.Z]`. The GitHub release takes its notes from that section.
 
-2. Run the release script from the repository root:
+1. Run the release script from the repository root:
 
-    ```bash
-    ./publish.sh
-    ```
+   ```bash
+   ./publish.sh
+   ```
 
-    The script:
+   The script:
 
-    1. fetches tags from `origin` and stops if your branch is behind its
-       upstream;
-    2. finds the highest `vX.Y.Z` tag and adds 1 to the patch number, the same
-       rule `gitnextver` uses (`v1.0.10` becomes `v1.0.11`);
-    3. stops if that tag already exists;
-    4. writes the new version into `Cargo.toml`;
-    5. runs `./build.sh package` as a check that the package still builds;
-    6. runs `uvx gitnextver`, which commits all pending changes with the tag
-       name as the message, creates the tag and pushes the branch and the tags;
-    7. checks that `HEAD` carries the tag it computed in step 2.
+   1. fetches tags from `origin` and stops if your branch is behind its
+      upstream;
+   1. finds the highest `vX.Y.Z` tag and adds 1 to the patch number, the same
+      rule `gitnextver` uses (`v1.0.10` becomes `v1.0.11`);
+   1. stops if that tag already exists;
+   1. writes the new version into `Cargo.toml`;
+   1. runs `./build.sh package` as a check that the package still builds;
+   1. runs `uvx gitnextver`, which commits all pending changes with the tag
+      name as the message, creates the tag and pushes the branch and the tags;
+   1. checks that `HEAD` carries the tag it computed in step 2.
 
-    Nothing is uploaded from your machine.
+   Nothing is uploaded from your machine.
 
-3. Watch the `Release` workflow in the repository's **Actions** tab. On the
+1. Watch the `Release` workflow in the repository's **Actions** tab. On the
    tag push it:
 
-    1. fails early if the tag does not equal the `Cargo.toml` version;
-    2. builds wheels for Linux (`x86_64`, `aarch64`), macOS (`x86_64`,
-       `arm64`) and Windows (`x64`), and the source distribution, with
-       `PyO3/maturin-action`;
-    3. uploads the files through PyPI Trusted Publishing with
-       `uv publish --trusted-publishing always`, skipping files already on PyPI;
-    4. creates the GitHub release.
+   1. fails early if the tag does not equal the `Cargo.toml` version;
+   1. builds wheels for Linux (`x86_64`, `aarch64`), macOS (`x86_64`,
+      `arm64`) and Windows (`x64`), and the source distribution, with
+      `PyO3/maturin-action`;
+   1. uploads the files through PyPI Trusted Publishing with
+      `uv publish --trusted-publishing always`, skipping files already on PyPI;
+   1. creates the GitHub release.
 
-4. Check the result on <https://pypi.org/project/vexy-glob/>.
+1. Check the result on <https://pypi.org/project/vexy-glob/>.
 
 Before releasing, configure a Trusted Publisher on the `vexy-glob` PyPI project
 for the `vexyart/vexy-glob` repository, the `release.yml` workflow and the

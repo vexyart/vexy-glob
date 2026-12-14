@@ -16,7 +16,7 @@ def test_sort_by_name():
         files = ["zebra.txt", "apple.txt", "banana.txt", "cherry.txt"]
         for filename in files:
             Path(tmpdir, filename).write_text("content")
-        
+
         # Test sorting by name
         results = list(vexy_glob.find("*.txt", root=tmpdir, sort="name"))
         basenames = [os.path.basename(r) for r in results]
@@ -31,17 +31,17 @@ def test_sort_by_path():
         (base / "b_dir").mkdir()
         (base / "a_dir").mkdir()
         (base / "c_dir").mkdir()
-        
+
         (base / "b_dir" / "file.txt").write_text("b")
         (base / "a_dir" / "file.txt").write_text("a")
         (base / "c_dir" / "file.txt").write_text("c")
         (base / "root.txt").write_text("root")
-        
+
         # Test sorting by path
         results = list(vexy_glob.find("**/*.txt", root=tmpdir, sort="path"))
         # Extract relative paths
         rel_paths = [os.path.relpath(r, tmpdir) for r in results]
-        
+
         # Should be sorted alphabetically by full path
         expected = ["a_dir/file.txt", "b_dir/file.txt", "c_dir/file.txt", "root.txt"]
         assert rel_paths == expected
@@ -57,10 +57,10 @@ def test_sort_by_size():
             ("large.txt", "c" * 1000),
             ("tiny.txt", ""),
         ]
-        
+
         for filename, content in files:
             Path(tmpdir, filename).write_text(content)
-        
+
         # Test sorting by size
         results = list(vexy_glob.find("*.txt", root=tmpdir, sort="size"))
         basenames = [os.path.basename(r) for r in results]
@@ -73,13 +73,13 @@ def test_sort_by_mtime():
     with tempfile.TemporaryDirectory() as tmpdir:
         # Create files with different mtimes
         files = ["first.txt", "second.txt", "third.txt", "fourth.txt"]
-        
+
         for i, filename in enumerate(files):
             path = Path(tmpdir, filename)
             path.write_text("content")
             # Add small delay to ensure different mtimes
             time.sleep(0.01)
-        
+
         # Test sorting by mtime
         results = list(vexy_glob.find("*.txt", root=tmpdir, sort="mtime"))
         basenames = [os.path.basename(r) for r in results]
@@ -93,11 +93,11 @@ def test_sort_forces_collection():
         # Create test files
         for i in range(5):
             Path(tmpdir, f"file{i}.txt").write_text("content")
-        
+
         # Without sort and as_list=False, should return iterator
         results_iter = vexy_glob.find("*.txt", root=tmpdir)
         assert hasattr(results_iter, "__next__")
-        
+
         # With sort, should return list even if as_list=False
         results_sorted = vexy_glob.find("*.txt", root=tmpdir, sort="name")
         assert isinstance(results_sorted, list)
@@ -110,11 +110,11 @@ def test_sort_with_as_path():
         files = ["zebra.txt", "apple.txt", "banana.txt"]
         for filename in files:
             Path(tmpdir, filename).write_text("content")
-        
+
         # Test sorting with as_path=True
         results = vexy_glob.find("*.txt", root=tmpdir, sort="name", as_path=True)
         assert all(isinstance(p, Path) for p in results)
-        
+
         # Check order
         basenames = [p.name for p in results]
         assert basenames == ["apple.txt", "banana.txt", "zebra.txt"]
@@ -124,7 +124,7 @@ def test_invalid_sort_option():
     """Test that invalid sort option raises error."""
     with tempfile.TemporaryDirectory() as tmpdir:
         Path(tmpdir, "test.txt").write_text("content")
-        
+
         # Invalid sort option should raise VexyGlobError
         with pytest.raises(vexy_glob.VexyGlobError, match="Invalid sort option"):
             list(vexy_glob.find("*.txt", root=tmpdir, sort="invalid"))
@@ -146,7 +146,7 @@ def test_sort_mixed_types():
         Path(tmpdir, "dir1").mkdir()
         Path(tmpdir, "file2.txt").write_text("content")
         Path(tmpdir, "dir2").mkdir()
-        
+
         # Sort all entries by name (excluding hidden files)
         results = vexy_glob.find("*", root=tmpdir, sort="name")
         basenames = [os.path.basename(r) for r in results]

@@ -8,9 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+
 - `find(..., as_list=True)`, `find(..., sort=...)`, `glob()` and `search(..., as_list=True)` no longer hang when the result count exceeds the bounded channel capacity (about 1,000 paths or 500 lines). The list path now drains the channel before joining the walker thread.
 
 ### Changed
+
 - Documentation now uses fly-january 0.4.0 or later (remote theme assets).
 - Documentation builds now use fly-january 0.3.0 or later.
 - Site now uses the fly-january 0.2.1 theme (chrome: none)
@@ -19,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PyPI publication uses Trusted Publishing (`0dc7778`). The owner needs to configure a Trusted Publisher for PyPI project `vexy-glob`, GitHub repository `vexyart/vexy-glob`, workflow `release.yml` and environment `pypi`.
 
 ### Added
+
 - **Regex Cache Effectiveness Profiling**
   - Created profile_regex_cache.py to measure pattern caching benefits
   - Documented 4.2% to 64.8% performance improvements based on pattern complexity
@@ -31,12 +34,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Identified performance issues on medium/large datasets requiring investigation
 
 ### Discovered Issues
+
 - High variance in initial file finding runs (50ms min to 10,387ms max)
-- Performance degradation on datasets larger than 10,000 files  
+- Performance degradation on datasets larger than 10,000 files
 - Slower than fd on medium datasets (4.5x slower for file finding)
 - Mixed results vs ripgrep for content search
 
 ### Investigated
+
 - **Variance Root Cause Analysis**
   - Created diagnose_variance.py for systematic investigation
   - Identified cold start as 7x slower (154ms vs 22ms) with 111% CV
@@ -45,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Proposed fixes: pre-warming, lazy initialization, connection pooling
 
 ### Performance Infrastructure
+
 - **Comprehensive Benchmarking Suite**
   - Created benchmark_pattern_cache.py for pattern cache validation
   - Created benchmark_vs_tools.py for fair comparison with fd and ripgrep
@@ -59,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Created debug_content_search.py and related tools for correctness validation
 
 ### Fixed
+
 - **Critical Performance Issues Resolution** 🚀 **MAJOR MILESTONE** (`b8b102d`, `test_cold_start_fix.py`, `test_content_search_performance.py`)
   - **Cold Start Variance**: Reduced from 111% CV to 14.8% CV (87% improvement)
     - Implemented global initialization system (`src/global_init.rs`)
@@ -81,10 +88,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.9] - 2025-08-05
 
 ### Added
+
 - Added native platform test harnesses and a result coordinator (`b8b102d`). The recorded macOS run reported 10 passing tests with APFS-specific assertions bypassed (`platform_test_results_darwin_1754350453.json`).
 - **Thread-Safe Pattern Caching System** ✅
-  - Implemented LRU cache with Arc<RwLock<HashMap>> for concurrent pattern compilation access
-  - Added pre-compilation of 50+ common file patterns (*.py, *.js, *.rs, etc.) at startup
+  - Implemented LRU cache with Arc\<RwLock<HashMap>> for concurrent pattern compilation access
+  - Added pre-compilation of 50+ common file patterns (\*.py, \*.js, \*.rs, etc.) at startup
   - Integrated caching into PatternMatcher::new() and build_glob_set() functions
   - Added once_cell dependency for lazy static pattern cache initialization
   - Cache configuration: 1000 pattern capacity with automatic LRU eviction
@@ -95,6 +103,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Created benchmark_pattern_cache.py for pattern cache performance validation
 
 ### Changed
+
 - **Zero-Copy Path Optimization** ✅
   - Refactored FindResult to use String instead of PathBuf for reduced allocations
   - Modified SearchResultRust to use String for paths to avoid redundant conversions
@@ -106,6 +115,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added SIMD string module infrastructure for future optimizations
 
 ### Performance
+
 - Pattern compilation: 1.30x speedup through cache warming effects
 - Memory usage: Reduced from 141 to ~0.2 bytes per file (700x improvement)
 - Throughput: Achieved 108,162 files/second in benchmarks
@@ -113,6 +123,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.8] - 2024-08-04
 
 ### Added
+
 - **Comprehensive Performance Analysis** ✅
   - Created PERFORMANCE_ANALYSIS.md with detailed profiling results
   - Documented 38-58% performance gains from recent optimizations
@@ -130,16 +141,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Established methodology for future optimization work
 
 ### Changed
+
 - Updated PLAN.md with refined Phase 8-10 tasks for v2.0.0 release
 - Restructured TODO.md to focus on three main priorities for v2.0.0
 - Enhanced WORK.md with completed performance analysis tasks
 
 ### Fixed
+
 - N/A
 
 ## [1.0.7] - 2024-08-03
 
 ### Added
+
 - **Smart-case Matching Optimization** ✅
   - Implemented intelligent case sensitivity based on pattern content
   - Patterns with uppercase letters are automatically case-sensitive
@@ -153,7 +167,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Literal patterns (no wildcards) use direct string comparison instead of glob matching
   - Significantly faster for exact filename matches
   - Handles both filename-only and full-path literal patterns correctly
-  - Fixed glob pattern matching to prepend **/ for patterns without path separators
+  - Fixed glob pattern matching to prepend \*\*/ for patterns without path separators
   - Added comprehensive test suite in test_literal_optimization.py
 - **Buffer Size Optimization** ✅
   - Added BufferConfig to optimize channel capacity based on workload type
@@ -187,6 +201,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added acknowledgments and related projects section
 
 ### Changed
+
 - **Build System Modernization** ✅
   - Switched from hatch to maturin as primary build backend
   - Configured setuptools-scm for git-tag-based versioning
@@ -195,14 +210,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Created build.sh convenience script for release builds
 
 ### Fixed
+
 - **PyO3 0.25 Compatibility** ✅
+
   - Updated pymodule function signature to use `&Bound<'_, PyModule>`
   - Fixed `add_function` and `add_class` method calls
   - Replaced deprecated `into_py` with `into_pyobject` trait method
   - Replaced `to_object` with `into()` conversion
   - Added explicit type annotations for PyObject conversions
   - Successfully builds with PyO3 0.25 and `uv sync`
+
 - **Build System Duplicate Wheel Issue** ✅
+
   - Fixed issue where hatch was creating duplicate dev wheels
   - Switched to maturin as the build backend
   - Configured setuptools-scm for git-tag-based versioning
@@ -211,23 +230,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Created build.sh script for consistent builds
 
 - Initial project structure and configuration with Rust and Python components
+
 - Complete Rust library with PyO3 bindings for high-performance file finding
+
 - Integration with `ignore` crate for parallel, gitignore-aware directory traversal
+
 - Integration with `globset` crate for efficient glob pattern matching
+
 - **COMPLETE: Content search functionality using `grep-searcher` and `grep-regex` crates** ✅
+
 - Python API wrapper with pathlib integration and drop-in glob compatibility
+
 - Streaming iterator implementation using crossbeam channels for constant memory usage
+
 - Custom exception hierarchy: VexyGlobError, PatternError, SearchError, TraversalNotSupportedError
+
 - Comprehensive test suite with 42 tests covering all major functionality (up from 27)
+
 - Benchmark suite comparing performance against Python's stdlib glob
+
 - **CI/CD Infrastructure**:
+
   - GitHub Actions workflow for multi-platform testing and builds
   - Cross-platform wheel building with cibuildwheel
   - Automated release workflow for GitHub and PyPI
   - Weekly Dependabot checks for GitHub Actions and Cargo (`a72903b`, merged updates `decb434` and `8b6f7f0`).
   - Code coverage reporting with codecov integration
   - Added the contributor guide in `CONTRIBUTING.md` (`a72903b`).
+
 - Support for:
+
   - Fast file finding with glob patterns (1.8x faster than stdlib)
     - Gitignore file respect (when in git repositories)
   - Hidden file filtering
@@ -240,12 +272,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Drop-in replacement functions: `glob()` and `iglob()`
 
 ### Changed
+
 - N/A
 
 ### Fixed
+
 - N/A
 
 ### Performance
+
 - 1.8x faster than stdlib glob for Python file finding
 - 10x faster time to first result due to streaming architecture
 - Constant memory usage regardless of result count
@@ -254,9 +289,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.3] - 2024-08-03
 
 ### Added
+
 - **Command-Line Interface (CLI)** ✅
   - `vexy_glob find` command for finding files with all Python API features
-  - `vexy_glob search` command for content searching with grep-like output  
+  - `vexy_glob search` command for content searching with grep-like output
   - Human-readable size parsing (10k, 1M, 1G format)
   - Colored output using rich library with match highlighting
   - `--no-color` option for non-interactive usage and pipelines
@@ -283,6 +319,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Case sensitivity controls for content search
 
 ### Fixed
+
 - **PyO3 0.25 Compatibility** ✅
   - Updated pymodule function signature to use `&Bound<'_, PyModule>`
   - Fixed `add_function` and `add_class` method calls

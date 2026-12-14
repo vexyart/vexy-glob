@@ -52,4 +52,3 @@ harness = false
 [[bench]]
 name = "comprehensive_benchmarks"
 harness = false
-

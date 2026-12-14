@@ -53,18 +53,18 @@ Work through these causes in order:
    which starts with the root (`./` by default). `src/*.py` matches nothing;
    use `**/src/*.py`, `./src/*.py` or `find("*.py", root="src")`. See
    [Patterns and case](patterns.md#patterns-with-are-matched-against-the-full-path).
-2. **Case.** A pattern with an uppercase letter is case-sensitive:
+1. **Case.** A pattern with an uppercase letter is case-sensitive:
    `Readme.md` does not match `README.md`. Pass `case_sensitive=False`.
-3. **Hidden files.** Names starting with a dot, and everything inside hidden
+1. **Hidden files.** Names starting with a dot, and everything inside hidden
    directories, are skipped. Pass `hidden=True`.
-4. **Ignore files.** `.gitignore`, `.ignore`, `.git/info/exclude`, the global
+1. **Ignore files.** `.gitignore`, `.ignore`, `.git/info/exclude`, the global
    Git ignore file and a root `.fdignore` can hide entries. Pass
    `ignore_git=True` to switch off all but the global Git ignore file.
-5. **Extension written with a dot.** `extension=".py"` matches nothing; use
+1. **Extension written with a dot.** `extension=".py"` matches nothing; use
    `extension="py"`.
-6. **Depth.** With `max_depth`, the root is level 0. A file in `./src/` is at
+1. **Depth.** With `max_depth`, the root is level 0. A file in `./src/` is at
    level 2.
-7. **Wrong root.** A root that does not exist gives an empty result and, in
+1. **Wrong root.** A root that does not exist gives an empty result and, in
    iterator mode, a line on standard error:
    `Error during traversal: nope: No such file or directory (os error 2)`.
 
