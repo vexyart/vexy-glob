@@ -1022,27 +1022,25 @@ module, <code>vexy_glob._vexy_glob</code>, built against the stable Python ABI (
 one wheel per platform covers every supported Python version.</p>
 <h2 id="install-from-pypi">Install from PyPI<a aria-label="Permanent link" class="headerlink" href="#install-from-pypi" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Install the package with <code>uv</code>:</p>
+<li>Install the package with <code>uv</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>vexy-glob
 </code></pre></div>
 <p>Or with <code>pip</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>vexy-glob
 </code></pre></div>
-</li>
-<li>
-<p>Check that the extension loads:</p>
+<ol>
+<li>Check that the extension loads:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import vexy_glob; print(vexy_glob.__version__)"</span>
 </code></pre></div>
 <p>The command prints the installed version.</p>
-</li>
-<li>
-<p>Check that the <code>vg</code> command is on your <code>PATH</code>:</p>
+<ol>
+<li>Check that the <code>vg</code> command is on your <code>PATH</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>vg<span class="w"> </span>find<span class="w"> </span><span class="s2">"*.py"</span><span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span>
 </code></pre></div>
 <p>The command lists Python files in the current directory.</p>
-</li>
-</ol>
 <p>The package depends on <code>fire</code> and <code>rich</code>, which the CLI uses. <code>pip</code> and <code>uv</code>
 install them automatically.</p>
 <h2 id="wheels-and-source-builds">Wheels and source builds<a aria-label="Permanent link" class="headerlink" href="#wheels-and-source-builds" title="Permanent link">&para;</a></h2>
@@ -1080,34 +1078,32 @@ distribution and compiles it. That needs a Rust toolchain:</p>
 <h2 id="install-from-a-git-checkout">Install from a Git checkout<a aria-label="Permanent link" class="headerlink" href="#install-from-a-git-checkout" title="Permanent link">&para;</a></h2>
 <p>Prerequisites: Python 3.8 or newer, a Rust toolchain and <code>uv</code>.</p>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-glob.git
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-glob
 </code></pre></div>
-</li>
-<li>
-<p>Create a virtual environment:</p>
+<ol>
+<li>Create a virtual environment:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 </code></pre></div>
-</li>
-<li>
-<p>Build the extension and install it into the environment in editable mode:</p>
+<ol>
+<li>Build the extension and install it into the environment in editable mode:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>maturin
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>maturin<span class="w"> </span>develop<span class="w"> </span>--release
 </code></pre></div>
 <p><code>maturin develop</code> compiles <code>src/*.rs</code>, places the extension next to
-<code>vexy_glob/__init__.py</code> and installs the package. Leave out <code>--release</code> for
-a faster, unoptimised debug build.</p>
-</li>
-<li>
-<p>Run the tests to confirm the build:</p>
+   <code>vexy_glob/__init__.py</code> and installs the package. Leave out <code>--release</code> for
+   a faster, unoptimised debug build.</p>
+<ol>
+<li>Run the tests to confirm the build:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pytest
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-q
 </code></pre></div>
-</li>
-</ol>
 <h2 id="build-a-wheel-yourself">Build a wheel yourself<a aria-label="Permanent link" class="headerlink" href="#build-a-wheel-yourself" title="Permanent link">&para;</a></h2>
 <p><code>./build.sh package</code> builds the source distribution and one wheel for the
 current machine into <code>dist/</code>, then runs <code>twine check</code> on both:</p>

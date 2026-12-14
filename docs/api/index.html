@@ -1254,8 +1254,7 @@ relative strings such as <code>"-2h"</code>. See <a href="../filters/#time">Filt
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 </code></pre></div>
 <p>Accepts the common keyword arguments of <code>glob.glob()</code> and returns a list of
-strings. It calls <code>find(pattern, root=root_dir or ".", hidden=include_hidden,
-as_list=True)</code>.</p>
+strings. It calls <code>find(pattern, root=root_dir or ".", hidden=include_hidden, as_list=True)</code>.</p>
 <ul>
 <li><code>recursive=True</code> puts <code>**/</code> in front of the pattern if it contains no <code>**</code>.</li>
 <li><code>root_dir</code> sets the directory to search. Returned paths start with it.</li>

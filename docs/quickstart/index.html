@@ -1043,8 +1043,8 @@
 returns. You need <code>vexy-glob</code> installed (see <a href="../installation/">Installation</a>).</p>
 <h2 id="set-up-a-sample-tree">Set up a sample tree<a aria-label="Permanent link" class="headerlink" href="#set-up-a-sample-tree" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Create a scratch directory with a few files:</p>
+<li>Create a scratch directory with a few files:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>play/src/sub<span class="w"> </span>play/.hid
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>play
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"import os"</span><span class="w"> </span>&gt;<span class="w"> </span>src/a.py
@@ -1052,17 +1052,15 @@ returns. You need <code>vexy-glob</code> installed (see <a href="../installation
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"hello"</span><span class="w"> </span>&gt;<span class="w"> </span>README.md
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"x"</span><span class="w"> </span>&gt;<span class="w"> </span>.hid/c.py
 </code></pre></div>
-</li>
-<li>
-<p>Start Python in <code>play/</code>:</p>
+<ol>
+<li>Start Python in <code>play/</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python
 </code></pre></div>
-</li>
-</ol>
 <h2 id="find-files">Find files<a aria-label="Permanent link" class="headerlink" href="#find-files" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Import the package and list the Python files:</p>
+<li>Import the package and list the Python files:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">vexy_glob</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">vexy_glob</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"*.py"</span><span class="p">,</span> <span class="n">as_list</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">[</span><span class="s1">'./src/a.py'</span><span class="p">,</span> <span class="s1">'./src/sub/b.py'</span><span class="p">]</span>
@@ -1071,25 +1069,27 @@ returns. You need <code>vexy-glob</code> installed (see <a href="../installation
 <ul>
 <li><code>*.py</code> has no <code>/</code>, so the pattern matched file names at any depth.</li>
 <li>Paths start with <code>./</code> because the default <code>root</code> is <code>"."</code>.</li>
-<li><code>.hid/c.py</code> is missing, because hidden files and directories are skipped
-  by default.</li>
-</ul>
+<li>
+<p><code>.hid/c.py</code> is missing, because hidden files and directories are skipped
+     by default.</p>
 </li>
 <li>
 <p>Include hidden entries:</p>
+</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">vexy_glob</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"*.py"</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">as_list</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="p">[</span><span class="s1">'./.hid/c.py'</span><span class="p">,</span> <span class="s1">'./src/a.py'</span><span class="p">,</span> <span class="s1">'./src/sub/b.py'</span><span class="p">]</span>
 </code></pre></div>
-</li>
-<li>
-<p>Search below a different root. The paths now start with that root:</p>
+<ol>
+<li>Search below a different root. The paths now start with that root:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">vexy_glob</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"*.py"</span><span class="p">,</span> <span class="n">root</span><span class="o">=</span><span class="s2">"src"</span><span class="p">,</span> <span class="n">as_list</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">[</span><span class="s1">'src/a.py'</span><span class="p">,</span> <span class="s1">'src/sub/b.py'</span><span class="p">]</span>
 </code></pre></div>
-</li>
-<li>
-<p>Stream instead of collecting. Without <code>as_list=True</code>, <code>find()</code> returns an
-   iterator that yields each path as the walker finds it:</p>
+<ol>
+<li>Stream instead of collecting. Without <code>as_list=True</code>, <code>find()</code> returns an
+   iterator that yields each path as the walker finds it:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">it</span> <span class="o">=</span> <span class="n">vexy_glob</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"*.py"</span><span class="p">)</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">it</span><span class="p">:</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="o">...</span>     <span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
@@ -1097,55 +1097,49 @@ returns. You need <code>vexy-glob</code> installed (see <a href="../installation
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="o">./</span><span class="n">src</span><span class="o">/</span><span class="n">a</span><span class="o">.</span><span class="n">py</span>
 </code></pre></div>
 <p>The order depends on thread scheduling. Use <code>sort="path"</code> (which also
-collects the results into a list) when the order matters.</p>
-</li>
-<li>
-<p>Get <code>pathlib.Path</code> objects:</p>
+   collects the results into a list) when the order matters.</p>
+<ol>
+<li>Get <code>pathlib.Path</code> objects:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">vexy_glob</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"README.md"</span><span class="p">,</span> <span class="n">as_path</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">as_list</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">[</span><span class="n">PosixPath</span><span class="p">(</span><span class="s1">'README.md'</span><span class="p">)]</span>
 </code></pre></div>
 <p>On Windows the objects are <code>WindowsPath</code>.</p>
-</li>
-</ol>
 <h2 id="filter">Filter<a aria-label="Permanent link" class="headerlink" href="#filter" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Directories only:</p>
+<li>Directories only:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">vexy_glob</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"*"</span><span class="p">,</span> <span class="n">file_type</span><span class="o">=</span><span class="s2">"d"</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="s2">"path"</span><span class="p">)</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">[</span><span class="s1">'.'</span><span class="p">,</span> <span class="s1">'./src'</span><span class="p">,</span> <span class="s1">'./src/sub'</span><span class="p">]</span>
 </code></pre></div>
 <p>The root directory itself is part of the walk, so <code>"."</code> appears.</p>
-</li>
-<li>
-<p>Files by extension, sorted by file name:</p>
+<ol>
+<li>Files by extension, sorted by file name:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">vexy_glob</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"*"</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="p">[</span><span class="s2">"py"</span><span class="p">,</span> <span class="s2">"md"</span><span class="p">],</span> <span class="n">file_type</span><span class="o">=</span><span class="s2">"f"</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="s2">"name"</span><span class="p">)</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p">[</span><span class="s1">'./README.md'</span><span class="p">,</span> <span class="s1">'./src/a.py'</span><span class="p">,</span> <span class="s1">'./src/sub/b.py'</span><span class="p">]</span>
 </code></pre></div>
-</li>
-<li>
-<p>Files changed in the last day:</p>
+<ol>
+<li>Files changed in the last day:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">vexy_glob</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"*.py"</span><span class="p">,</span> <span class="n">mtime_after</span><span class="o">=</span><span class="s2">"-1d"</span><span class="p">,</span> <span class="n">as_list</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">[</span><span class="s1">'./src/a.py'</span><span class="p">,</span> <span class="s1">'./src/sub/b.py'</span><span class="p">]</span>
 </code></pre></div>
-</li>
-</ol>
 <h2 id="search-contents">Search contents<a aria-label="Permanent link" class="headerlink" href="#search-contents" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Search for a regular expression in Python files:</p>
+<li>Search for a regular expression in Python files:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">vexy_glob</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"TODO"</span><span class="p">,</span> <span class="s2">"*.py"</span><span class="p">,</span> <span class="n">as_list</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">[{</span><span class="s1">'path'</span><span class="p">:</span> <span class="s1">'./src/sub/b.py'</span><span class="p">,</span> <span class="s1">'line_number'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'line_text'</span><span class="p">:</span> <span class="s1">'TODO x</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'matches'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'TODO x'</span><span class="p">]}]</span>
 </code></pre></div>
 <p>Each result is a dictionary. <code>line_text</code> keeps the line ending.</p>
-</li>
-<li>
-<p>Search with a lowercase pattern. Smart case makes it case-insensitive, so it
-   still finds <code>TODO</code>:</p>
+<ol>
+<li>Search with a lowercase pattern. Smart case makes it case-insensitive, so it
+   still finds <code>TODO</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"path"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">vexy_glob</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"todo"</span><span class="p">,</span> <span class="s2">"*.py"</span><span class="p">)]</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="p">[</span><span class="s1">'./src/sub/b.py'</span><span class="p">]</span>
 </code></pre></div>
-</li>
-</ol>
 <h2 id="use-the-command-line">Use the command line<a aria-label="Permanent link" class="headerlink" href="#use-the-command-line" title="Permanent link">&para;</a></h2>
 <p>The same searches from a shell:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>vg<span class="w"> </span>find<span class="w"> </span><span class="s2">"*.py"</span>

@@ -1147,31 +1147,29 @@ pull requests go to the GitHub issue tracker and pull request queue.</p>
 </ul>
 <h2 id="set-up-a-development-build">Set up a development build<a aria-label="Permanent link" class="headerlink" href="#set-up-a-development-build" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository and enter it:</p>
+<li>Clone the repository and enter it:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-glob.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-glob
 </code></pre></div>
-</li>
-<li>
-<p>Create and activate a virtual environment:</p>
+<ol>
+<li>Create and activate a virtual environment:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 </code></pre></div>
-</li>
-<li>
-<p>Install the build and test tools:</p>
+<ol>
+<li>Install the build and test tools:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>maturin<span class="w"> </span>pytest<span class="w"> </span>pytest-benchmark<span class="w"> </span>fire<span class="w"> </span>rich
 </code></pre></div>
-</li>
-<li>
-<p>Compile the extension into the environment:</p>
+<ol>
+<li>Compile the extension into the environment:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>maturin<span class="w"> </span>develop
 </code></pre></div>
 <p>Repeat this step after every change to a <code>.rs</code> file. Python-only changes in
-<code>vexy_glob/</code> take effect without rebuilding.</p>
-</li>
-</ol>
+   <code>vexy_glob/</code> take effect without rebuilding.</p>
 <h2 id="run-the-tests">Run the tests<a aria-label="Permanent link" class="headerlink" href="#run-the-tests" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1215,19 +1213,17 @@ configuration is <code>src_docs/mkdocs.yml</code>. The site is built with Proper
 the fly-january 0.4.0 or later (remote theme assets) theme (<code>chrome: none</code>) into <code>docs/</code>, which GitHub Pages serves at
 <a href="https://vexy.dev/vexy-glob/">https://vexy.dev/vexy-glob/</a>.</p>
 <ol>
-<li>
-<p>Preview with live reload:</p>
+<li>Preview with live reload:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>src_docs/build.sh<span class="w"> </span>serve
 </code></pre></div>
 <p>Open <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a>.</p>
-</li>
-<li>
-<p>Build the site in strict mode:</p>
+<ol>
+<li>Build the site in strict mode:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>src_docs/build.sh
 </code></pre></div>
 <p>Any warning, such as a broken link between pages, stops the build.</p>
-</li>
-</ol>
 <p>You do not need to commit <code>docs/</code> by hand. The <code>Docs</code> workflow
 (<code>.github/workflows/docs.yml</code>) rebuilds it on every push to <code>main</code> that
 changes <code>src_docs/</code>, and commits the result.</p>
@@ -1256,35 +1252,39 @@ script commits all of them.</p>
 </li>
 <li>
 <p>Run the release script from the repository root:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>./publish.sh
 </code></pre></div>
 <p>The script:</p>
 <ol>
 <li>fetches tags from <code>origin</code> and stops if your branch is behind its
-   upstream;</li>
+      upstream;</li>
 <li>finds the highest <code>vX.Y.Z</code> tag and adds 1 to the patch number, the same
-   rule <code>gitnextver</code> uses (<code>v1.0.10</code> becomes <code>v1.0.11</code>);</li>
+      rule <code>gitnextver</code> uses (<code>v1.0.10</code> becomes <code>v1.0.11</code>);</li>
 <li>stops if that tag already exists;</li>
 <li>writes the new version into <code>Cargo.toml</code>;</li>
 <li>runs <code>./build.sh package</code> as a check that the package still builds;</li>
 <li>runs <code>uvx gitnextver</code>, which commits all pending changes with the tag
-   name as the message, creates the tag and pushes the branch and the tags;</li>
+      name as the message, creates the tag and pushes the branch and the tags;</li>
 <li>checks that <code>HEAD</code> carries the tag it computed in step 2.</li>
 </ol>
 <p>Nothing is uploaded from your machine.</p>
-</li>
+<ol>
 <li>
 <p>Watch the <code>Release</code> workflow in the repository's <strong>Actions</strong> tab. On the
    tag push it:</p>
-<ol>
-<li>fails early if the tag does not equal the <code>Cargo.toml</code> version;</li>
+</li>
+<li>
+<p>fails early if the tag does not equal the <code>Cargo.toml</code> version;</p>
+</li>
 <li>builds wheels for Linux (<code>x86_64</code>, <code>aarch64</code>), macOS (<code>x86_64</code>,
-   <code>arm64</code>) and Windows (<code>x64</code>), and the source distribution, with
-   <code>PyO3/maturin-action</code>;</li>
+      <code>arm64</code>) and Windows (<code>x64</code>), and the source distribution, with
+      <code>PyO3/maturin-action</code>;</li>
 <li>uploads the files through PyPI Trusted Publishing with
-   <code>uv publish --trusted-publishing always</code>, skipping files already on PyPI;</li>
-<li>creates the GitHub release.</li>
-</ol>
+      <code>uv publish --trusted-publishing always</code>, skipping files already on PyPI;</li>
+<li>
+<p>creates the GitHub release.</p>
 </li>
 <li>
 <p>Check the result on <a href="https://pypi.org/project/vexy-glob/">https://pypi.org/project/vexy-glob/</a>.</p>
